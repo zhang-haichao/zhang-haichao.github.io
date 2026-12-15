@@ -138,11 +138,11 @@ test('switches language, CV, title, and persists the preference', async ({ page 
   await expect(bloodstain.locator('img')).toHaveAttribute('src', '/images/papers/auto/two-branch-bloodstain.png');
   await expect(page.locator('#news')).not.toContainText('2026.02');
   await expect(page.locator('#news')).toContainText('CoSRec 和 TIPL 两篇 ICONIP 2026 论文已由 Springer 在线发表。');
-  await expect(page.locator('[data-publication-title^="Explaining Graph Recommendations"]')).toContainText('预印本即将发布');
+  await expect(page.locator('[data-publication-title^="Explaining Graph Recommendations"] a[href="https://doi.org/10.1007/978-981-92-8134-3_43"] [data-lang="zh"]')).toHaveText('论文');
   await expect(page.locator('[data-publication-title^="Controllable Generative Recommendation"] a[href="https://zhanghaichao.loc.cc/ReGen/"]')).toContainText('项目');
   await expect(page.locator('[data-publication-title^="Explain, Then Forget"] a[href="https://zhanghaichao.loc.cc/CEU/"]')).toContainText('项目');
   await expect(page.locator('[data-publication-title^="Explaining Graph Recommendations"] a[href="https://zhanghaichao.loc.cc/CoSRec/"]')).toContainText('项目');
-  await expect(page.locator('[data-publication-title^="Topology-Aware Inverse Preference Learning"]')).toContainText('预印本即将发布');
+  await expect(page.locator('[data-publication-title^="Topology-Aware Inverse Preference Learning"] a[href="https://doi.org/10.1007/978-981-92-8227-2_33"] [data-lang="zh"]')).toHaveText('论文');
   await expect(page.locator('[data-publication-title^="Topology-Aware Inverse Preference Learning"]')).toContainText('* 通讯作者');
   await expect(page.locator('[data-publication-title^="Machine Vision-Enabled"]')).toContainText('† 同等贡献（共同第一作者）');
   await expect(page.locator('#news').getByRole('link', { name: '我们的 DPU 框架收到 ACM Transactions on Information Systems 的大修意见。' })).toHaveAttribute('href', 'https://dl.acm.org/journal/tois/reviewers');
