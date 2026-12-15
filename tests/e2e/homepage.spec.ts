@@ -60,13 +60,14 @@ test('renders the confirmed English academic profile by default', async ({ page,
   await expect(explainThenForget.locator('a[href="https://github.com/zhang-haichao/CEU"]')).toBeVisible();
   await expect(explainThenForget.locator('a[href="https://zhanghaichao.loc.cc/CEU/"]')).toBeVisible();
   const cosrec = page.locator('[data-publication-title^="Explaining Graph Recommendations"]');
-  await expect(cosrec.getByText('Preprint coming soon', { exact: true })).toBeVisible();
+  await expect(cosrec.locator('a[href="https://doi.org/10.1007/978-981-92-8134-3_43"]')).toBeVisible();
+  await expect(cosrec.locator('.publication-venue')).toContainText('published online November 2026');
   await expect(cosrec.locator('a[href="https://github.com/zhang-haichao/CoSRec"]')).toBeVisible();
   await expect(cosrec.locator('a[href="https://zhanghaichao.loc.cc/CoSRec/"]')).toBeVisible();
   await expect(cosrec.locator('img')).toHaveAttribute('src', '/images/papers/cosrec.png');
   const tipl = page.locator('[data-publication-title^="Topology-Aware Inverse Preference Learning"]');
-  await expect(tipl.getByText('Preprint coming soon', { exact: true })).toBeVisible();
-  await expect(tipl.locator('.paper-links a')).toHaveCount(0);
+  await expect(tipl.locator('a[href="https://doi.org/10.1007/978-981-92-8227-2_33"]')).toBeVisible();
+  await expect(tipl.locator('.publication-venue')).toContainText('published online November 2026');
   await expect(tipl.locator('img')).toHaveAttribute('src', '/images/papers/tipl.png');
   await expect(tipl.locator('.paper-authors strong')).toHaveText('Haichao Zhang');
   await expect(tipl.locator('.corresponding-author-mark')).toHaveText('*');
@@ -78,12 +79,14 @@ test('renders the confirmed English academic profile by default', async ({ page,
   await expect(page.locator('#collaborative-publications')).toContainText('Two-branch Network with Feature Fusion for Time Since Deposition Estimation of Bloodstains');
   await expect(page.getByText('Figure source', { exact: true })).toHaveCount(0);
   await expect(page.locator('#news')).not.toContainText('2026.02');
-  await expect(page.locator('#news')).toContainText('Two papers on explainable graph recommendation and topology-aware inverse preference learning were accepted by ICONIP 2026 in Melbourne.');
+  await expect(page.locator('#news')).toContainText('Two ICONIP 2026 papers, CoSRec and TIPL, were published online by Springer.');
   await expect(page.locator('#news').getByRole('link', { name: 'Our DPU framework received a major revision decision from ACM Transactions on Information Systems.' })).toHaveAttribute('href', 'https://dl.acm.org/journal/tois/reviewers');
   await expect(perovskite.locator('a[href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12947740/"]').first()).toBeVisible();
   await expect(page.locator('.ongoing-item').filter({ hasText: 'Teaching to Forget' })).toContainText('ACM Transactions on Information Systems · Major Revision');
   await expect(page.locator('.ongoing-item').filter({ hasText: 'Personalized Conformity Disentanglement' })).toContainText('International Journal of Machine Learning and Cybernetics (JMLC) · Under Review');
-  await expect(page.locator('.ongoing-item').filter({ hasText: 'Dual-Rate User Semantic Memory' })).toContainText('AAAI 2026 · Under Review');
+  const drumrec = page.locator('.ongoing-item').filter({ hasText: 'Dual-Rate User Semantic Memory' });
+  await expect(drumrec).toBeVisible();
+  await expect(drumrec.locator('.venue-badge')).toHaveCount(0);
 
   const publicationTitles = await page.locator('.publication-paper h3').allTextContents();
   expect(publicationTitles).toEqual([
@@ -134,7 +137,7 @@ test('switches language, CV, title, and persists the preference', async ({ page 
   await expect(bloodstain.getByText('引用 3', { exact: true })).toBeVisible();
   await expect(bloodstain.locator('img')).toHaveAttribute('src', '/images/papers/auto/two-branch-bloodstain.png');
   await expect(page.locator('#news')).not.toContainText('2026.02');
-  await expect(page.locator('#news')).toContainText('两篇关于图推荐解释与拓扑感知逆偏好学习的论文被 ICONIP 2026 接收，会议将在墨尔本举行。');
+  await expect(page.locator('#news')).toContainText('CoSRec 和 TIPL 两篇 ICONIP 2026 论文已由 Springer 在线发表。');
   await expect(page.locator('[data-publication-title^="Explaining Graph Recommendations"]')).toContainText('预印本即将发布');
   await expect(page.locator('[data-publication-title^="Controllable Generative Recommendation"] a[href="https://zhanghaichao.loc.cc/ReGen/"]')).toContainText('项目');
   await expect(page.locator('[data-publication-title^="Explain, Then Forget"] a[href="https://zhanghaichao.loc.cc/CEU/"]')).toContainText('项目');
@@ -145,7 +148,9 @@ test('switches language, CV, title, and persists the preference', async ({ page 
   await expect(page.locator('#news').getByRole('link', { name: '我们的 DPU 框架收到 ACM Transactions on Information Systems 的大修意见。' })).toHaveAttribute('href', 'https://dl.acm.org/journal/tois/reviewers');
   await expect(page.locator('.ongoing-item').filter({ hasText: 'Teaching to Forget' })).toContainText('ACM Transactions on Information Systems · 大修');
   await expect(page.locator('.ongoing-item').filter({ hasText: 'Personalized Conformity Disentanglement' })).toContainText('International Journal of Machine Learning and Cybernetics（JMLC）· 审稿中');
-  await expect(page.locator('.ongoing-item').filter({ hasText: 'Dual-Rate User Semantic Memory' })).toContainText('AAAI 2026 · 审稿中');
+  const drumrec = page.locator('.ongoing-item').filter({ hasText: 'Dual-Rate User Semantic Memory' });
+  await expect(drumrec).toBeVisible();
+  await expect(drumrec.locator('.venue-badge')).toHaveCount(0);
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');

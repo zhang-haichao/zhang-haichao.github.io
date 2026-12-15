@@ -142,8 +142,8 @@ test('news and ongoing research expose the requested bilingual publication statu
   assert.match(site, /href: 'https:\/\/dl\.acm\.org\/journal\/tois\/reviewers'/);
   assert.match(site, /International Journal of Machine Learning and Cybernetics \(JMLC\) · Under Review/);
   assert.match(site, /International Journal of Machine Learning and Cybernetics（JMLC）· 审稿中/);
-  assert.match(site, /en: 'AAAI 2026 · Under Review'/);
-  assert.match(site, /zh: 'AAAI 2026 · 审稿中'/);
+  assert.match(site, /key: 'drumrec',\s*title: 'Dual-Rate User Semantic Memory for LLM-Enhanced Sequential Recommendation',\s*status: null,/);
+  assert.match(page, /paper\.status &&/);
   assert.match(page, /paper\.status\.en/);
   assert.match(page, /paper\.status\.zh/);
 });
@@ -170,13 +170,18 @@ test('ICDM 2026 acceptances are promoted from ongoing work to Publications', asy
   assert.match(page, /publication\.projectUrl/);
 });
 
-test('ICONIP 2026 acceptances appear last in Publications with supplied figures and placeholders', async () => {
+test('Published ICONIP 2026 papers appear last in Publications with figures and official links', async () => {
   const site = await readFile(new URL('src/data/site.ts', root), 'utf8');
   const page = await readFile(new URL('src/pages/index.astro', root), 'utf8');
   const lowerPriorityBlock = site.match(/export const lowerPriorityAcceptedPublications[^=]*= \[([\s\S]*?)\];/)?.[1] ?? '';
 
-  assert.match(site, /Two papers on explainable graph recommendation and topology-aware inverse preference learning were accepted by ICONIP 2026 in Melbourne\./);
-  assert.match(site, /两篇关于图推荐解释与拓扑感知逆偏好学习的论文被 ICONIP 2026 接收，会议将在墨尔本举行。/);
+  assert.ok(site.includes('Two ICONIP 2026 papers, CoSRec and TIPL, were published online by Springer.'));
+  assert.ok(site.includes('CoSRec 和 TIPL 两篇 ICONIP 2026 论文已由 Springer 在线发表。'));
+  assert.doesNotMatch(lowerPriorityBlock, /ICONIP 2026\), accepted/);
+  assert.equal((lowerPriorityBlock.match(/published online November 2026/g) ?? []).length, 2);
+  assert.ok(lowerPriorityBlock.includes("paperUrl: 'https://doi.org/10.1007/978-981-92-8134-3_43'"));
+  assert.ok(lowerPriorityBlock.includes("paperUrl: 'https://doi.org/10.1007/978-981-92-8227-2_33'"));
+  assert.match(page, /href=\{publication\.paperUrl\}/);
   assert.match(lowerPriorityBlock, /Explaining Graph Recommendations via Counterfactual Support Sets/);
   assert.match(lowerPriorityBlock, /Haichao Zhang, Chong Zhang, Can Wang, Shi Qiu, Jia Wang/);
   assert.match(lowerPriorityBlock, /https:\/\/github\.com\/zhang-haichao\/CoSRec/);

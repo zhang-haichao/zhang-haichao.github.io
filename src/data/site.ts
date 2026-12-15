@@ -18,6 +18,7 @@ export type AcceptedPublication = {
   image: string;
   imageAlt: LocalizedText;
   preprintUrl: string | null;
+  paperUrl?: string;
   codeUrl: string | null;
   projectUrl: string | null;
   correspondingAuthor?: string;
@@ -107,10 +108,10 @@ export const researchThemes = [
 
 export const news = [
   {
-    date: '2026.08',
+    date: '2026.11',
     text: {
-      en: 'Two papers on explainable graph recommendation and topology-aware inverse preference learning were accepted by ICONIP 2026 in Melbourne.',
-      zh: '两篇关于图推荐解释与拓扑感知逆偏好学习的论文被 ICONIP 2026 接收，会议将在墨尔本举行。'
+      en: 'Two ICONIP 2026 papers, CoSRec and TIPL, were published online by Springer.',
+      zh: 'CoSRec 和 TIPL 两篇 ICONIP 2026 论文已由 Springer 在线发表。'
     },
     href: '#publications'
   },
@@ -198,7 +199,7 @@ export const lowerPriorityAcceptedPublications: AcceptedPublication[] = [
     title: 'Explaining Graph Recommendations via Counterfactual Support Sets',
     authors: 'Haichao Zhang, Chong Zhang, Can Wang, Shi Qiu, Jia Wang',
     venueLabel: 'ICONIP 2026',
-    venue: '33rd International Conference on Neural Information Processing (ICONIP 2026), accepted',
+    venue: 'ICONIP 2026 Proceedings, Springer, LNCS 17158, pp. 614–628 (2027); published online November 2026',
     description: {
       en: 'A post-hoc graph recommendation explanation method that identifies sparse counterfactual support sets and verifies them by recomputing recommendations after deletion, without retraining the recommender.',
       zh: '一种后验图推荐解释方法，在不重训练推荐模型的情况下识别稀疏反事实支持集，并通过删除交互后重新计算推荐结果进行验证。'
@@ -209,6 +210,7 @@ export const lowerPriorityAcceptedPublications: AcceptedPublication[] = [
       zh: '通过反事实支持集解释图推荐的 CoSRec 框架图'
     },
     preprintUrl: null,
+    paperUrl: 'https://doi.org/10.1007/978-981-92-8134-3_43',
     codeUrl: 'https://github.com/zhang-haichao/CoSRec',
     projectUrl: 'https://zhanghaichao.loc.cc/CoSRec/'
   },
@@ -218,7 +220,7 @@ export const lowerPriorityAcceptedPublications: AcceptedPublication[] = [
     title: 'Topology-Aware Inverse Preference Learning for Robust Hybrid Voting Systems',
     authors: 'Can Wang, Shi Qiu, Haichao Zhang',
     venueLabel: 'ICONIP 2026',
-    venue: '33rd International Conference on Neural Information Processing (ICONIP 2026), accepted',
+    venue: 'ICONIP 2026 Proceedings, Springer, CCIS 3196, pp. 477–491 (2027); published online November 2026',
     description: {
       en: 'A topology-aware inverse preference learning framework for reconstructing latent crowd preferences and auditing robustness, conflict, and merit alignment in hybrid voting systems.',
       zh: '一种面向混合投票系统的拓扑感知逆偏好学习框架，用于重建潜在人群偏好，并分析鲁棒性、拓扑冲突与能力对齐。'
@@ -229,6 +231,7 @@ export const lowerPriorityAcceptedPublications: AcceptedPublication[] = [
       zh: '面向混合投票系统的 TIPL 拓扑感知逆偏好学习框架图'
     },
     preprintUrl: null,
+    paperUrl: 'https://doi.org/10.1007/978-981-92-8227-2_33',
     codeUrl: null,
     projectUrl: null,
     correspondingAuthor: 'Haichao Zhang'
@@ -363,10 +366,7 @@ export const ongoingResearch = [
   {
     key: 'drumrec',
     title: 'Dual-Rate User Semantic Memory for LLM-Enhanced Sequential Recommendation',
-    status: {
-      en: 'AAAI 2026 · Under Review',
-      zh: 'AAAI 2026 · 审稿中'
-    },
+    status: null,
     description: {
       en: 'A dual-rate semantic memory for efficient LLM-enhanced sequential recommendation, designed to retain rich user semantics with lightweight online serving.',
       zh: '一种面向高效大模型增强序列推荐的双速率语义记忆，在轻量在线服务中保留丰富用户语义。'
