@@ -134,12 +134,13 @@ test('news and ongoing research expose the requested bilingual publication statu
 
   assert.doesNotMatch(site, /date: '2026\.02'/);
   assert.doesNotMatch(site, /钙钛矿量子点机器视觉研究发表于 ACS Nano/);
-  assert.match(site, /en: 'ACM Transactions on Information Systems · Major Revision'/);
-  assert.match(site, /zh: 'ACM Transactions on Information Systems · 大修'/);
-  assert.doesNotMatch(site, /TOIS Major Revision|TOIS 大修/);
-  assert.match(site, /en: 'Our DPU framework received a major revision decision from ACM Transactions on Information Systems\.'/);
-  assert.match(site, /zh: '我们的 DPU 框架收到 ACM Transactions on Information Systems 的大修意见。'/);
-  assert.match(site, /href: 'https:\/\/dl\.acm\.org\/journal\/tois\/reviewers'/);
+  assert.ok(site.includes("title: 'Distilled Prompt Tuning for Efficient GNN-based Recommendation Unlearning'"));
+  assert.ok(site.includes("en: 'ACM Transactions on Information Systems · Minor Revision'"));
+  assert.ok(site.includes("zh: 'ACM Transactions on Information Systems · 小修'"));
+  assert.doesNotMatch(site, /Teaching to Forget:|Major Revision|大修/);
+  assert.ok(site.includes("Our DPU paper received a minor revision decision from ACM Transactions on Information Systems."));
+  assert.ok(site.includes("DPU 论文收到 ACM Transactions on Information Systems 的小修意见。"));
+  assert.match(site, /date: '2026\.12',[\s\S]*?minor revision decision[\s\S]*?href: '#ongoing-research'/);
   assert.match(site, /International Journal of Machine Learning and Cybernetics \(JMLC\) · Under Review/);
   assert.match(site, /International Journal of Machine Learning and Cybernetics（JMLC）· 审稿中/);
   assert.match(site, /key: 'drumrec',\s*title: 'Dual-Rate User Semantic Memory for LLM-Enhanced Sequential Recommendation',\s*status: null,/);
