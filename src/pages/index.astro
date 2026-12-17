@@ -30,6 +30,11 @@ const navItems = [
 
 const markAuthor = (authors: string) => authors.split(/(Haichao Zhang)/g);
 const isEqualContributor = (authors: readonly string[], author: string) => authors.includes(author);
+const psyberAgent = {
+  title: 'PsyBer-Agent: A Psychology-Driven User Agent for Recommender Systems',
+  authors: 'Chong Zhang, Qijie Shen, Haichao Zhang, Can Wang, Xiaobo Jin, Jia Wang',
+  preprintUrl: 'https://arxiv.org/abs/2610.13989'
+};
 const publicationByTitle = new Map(publicationData.publications.map((publication) => [publication.title, publication]));
 const frameworkByTitle = new Map(frameworkData.frameworks.map((framework) => [framework.title, framework]));
 const collaborativePublicationTitles = new Set([
@@ -40,6 +45,7 @@ const collaborativePublicationTitles = new Set([
   'Two-branch Network with Feature Fusion for Time Since Deposition Estimation of Bloodstains'
 ]);
 const curatedPublications = publicationPresentation.flatMap((presentation) => {
+  if (presentation.title.toLowerCase() === psyberAgent.title.toLowerCase()) return [];
   const publication = publicationByTitle.get(presentation.title);
   const framework = frameworkByTitle.get(presentation.title);
   const syncedFramework = framework?.status === 'synced' && framework.image ? framework : null;
@@ -58,7 +64,7 @@ const collaborativeCuratedPublications = curatedPublications
   .filter(({ publication }) => collaborativePublicationTitles.has(publication.title));
 const curatedTitles = new Set<string>(publicationPresentation.map((publication) => publication.title));
 const autoDiscoveredPublications = publicationData.publications
-  .filter((publication) => !curatedTitles.has(publication.title))
+  .filter((publication) => !curatedTitles.has(publication.title) && publication.title.toLowerCase() !== psyberAgent.title.toLowerCase())
   .map((publication) => {
     const framework = frameworkByTitle.get(publication.title);
     const figure = framework?.status === 'synced' && framework.image
@@ -531,6 +537,23 @@ const goatCounterEndpoint = rawGoatCounterCode
               </p>
             </div>
           </div>
+
+          <article class="paper-box publication-paper reveal no-figure" data-publication-title={psyberAgent.title}>
+            <div class="paper-info">
+              <span class="venue-badge">ICLR 2027</span>
+              <h3><a href={psyberAgent.preprintUrl} target="_blank" rel="noreferrer">{psyberAgent.title}</a></h3>
+              <p class="paper-authors">
+                {markAuthor(psyberAgent.authors).map((part) => part === 'Haichao Zhang' ? <strong>{part}</strong> : part)}
+              </p>
+              <p class="paper-author-note"><span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></p>
+              <p class="publication-venue"><span data-lang="en">ICLR 2027 · Accepted</span><span data-lang="zh">ICLR 2027 · 已录用</span></p>
+              <div class="paper-links">
+                <a href={psyberAgent.preprintUrl} target="_blank" rel="noreferrer">
+                  [<span data-lang="en">Preprint</span><span data-lang="zh">预印本</span>]
+                </a>
+              </div>
+            </div>
+          </article>
 
           {collaborativeCuratedPublications.map(({ publication, presentation, figure }) => (
             <article class="paper-box publication-paper reveal" data-publication-title={publication.title}>
