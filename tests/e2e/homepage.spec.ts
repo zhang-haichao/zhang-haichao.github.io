@@ -27,13 +27,20 @@ test('renders the confirmed English academic profile by default', async ({ page,
   await expect(page.locator('.academic-sidebar')).toBeVisible();
   await expect(page.locator('.academic-main')).toBeVisible();
   await expect(page.locator('.profile-avatar')).toBeVisible();
-  await expect(page.locator('.publication-paper')).toHaveCount(10);
+  await expect(page.locator('.publication-paper')).toHaveCount(11);
   await expect(page.locator('#publications .publication-paper')).toHaveCount(5);
-  await expect(page.locator('#collaborative-publications .publication-paper')).toHaveCount(5);
+  await expect(page.locator('#collaborative-publications .publication-paper')).toHaveCount(6);
   await expect(page.locator('#collaborative-publications')).toContainText('Collaborative Publications');
   await expect(page.getByText('Additional publications', { exact: true })).toHaveCount(0);
   await expect(page.locator('a[href="mailto:haichao.zhang22@student.xjtlu.edu.cn"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'zhc@liverpool.ac.uk' })).toBeVisible();
+  const psyber = page.locator('#collaborative-publications [data-publication-title^="PsyBer-Agent"]');
+  await expect(psyber).toHaveCount(1);
+  await expect(psyber.locator('h3 a')).toHaveAttribute('href', 'https://arxiv.org/abs/2610.13989');
+  await expect(psyber.locator('.paper-authors')).toHaveText('Chong Zhang, Qijie Shen, Haichao Zhang, Can Wang, Xiaobo Jin, Jia Wang');
+  await expect(psyber.locator('.paper-author-note [data-lang="en"]')).toHaveText('Third author');
+  await expect(psyber.locator('.publication-venue [data-lang="en"]')).toBeVisible();
+  await expect(psyber.locator('.publication-venue [data-lang="en"]')).toHaveText('ICLR 2027 · Accepted');
   const bloodstain = page.locator('[data-publication-title*="Time Since Deposition Estimation"]');
   await expect(bloodstain).toBeVisible();
   await expect(bloodstain).toContainText('CSCWD');
@@ -95,6 +102,7 @@ test('renders the confirmed English academic profile by default', async ({ page,
     'Customized Retrieval-Augmented Generation with LLM for Debiasing Recommendation Unlearning',
     'Explaining Graph Recommendations via Counterfactual Support Sets',
     'Topology-Aware Inverse Preference Learning for Robust Hybrid Voting Systems',
+    'PsyBer-Agent: A Psychology-Driven User Agent for Recommender Systems',
     'Machine Vision-Enabled Octahedral Network Reconstruction and Structural Analysis of Perovskite Quantum Dots',
     'Clustering-based incremental learning for imbalanced data classification',
     'Counterfactual Contrastive Learning for Fine Grained Image Classification',
@@ -133,6 +141,9 @@ test('switches language, CV, title, and persists the preference', async ({ page 
     'mailto:zhc@liverpool.ac.uk'
   );
   await expect(page.getByRole('link', { name: '下载简历' })).toHaveAttribute('href', '/cv/haichao-zhang-zh.pdf');
+  const psyber = page.locator('#collaborative-publications [data-publication-title^="PsyBer-Agent"]');
+  await expect(psyber.getByText('第三作者', { exact: true })).toBeVisible();
+  await expect(psyber.getByText('ICLR 2027 · 已录用', { exact: true })).toBeVisible();
   const bloodstain = page.locator('[data-publication-title*="Time Since Deposition Estimation"]');
   await expect(bloodstain.getByText('引用 3', { exact: true })).toBeVisible();
   await expect(bloodstain.locator('img')).toHaveAttribute('src', '/images/papers/auto/two-branch-bloodstain.png');
