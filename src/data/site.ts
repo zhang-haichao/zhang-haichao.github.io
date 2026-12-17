@@ -110,6 +110,14 @@ export const news = [
   {
     date: '2026.12',
     text: {
+      en: 'PsyBer-Agent was accepted at ICLR 2027.',
+      zh: 'PsyBer-Agent 论文被 ICLR 2027 录用。'
+    },
+    href: '#psyber-agent'
+  },
+  {
+    date: '2026.12',
+    text: {
       en: 'Our DPU paper received a minor revision decision from ACM Transactions on Information Systems.',
       zh: 'DPU 论文收到 ACM Transactions on Information Systems 的小修意见。'
     },

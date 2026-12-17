@@ -274,3 +274,23 @@ test('serves the private analytics portal without exposing a dashboard token', a
   );
   await expect(page.locator('html')).not.toContainText('access-token');
 });
+
+
+test('links the bilingual ICLR news to the PsyBer-Agent paper and opens its preview', async ({ page }) => {
+  const news = page.locator('#news');
+  const newsLink = news.getByRole('link', { name: 'PsyBer-Agent was accepted at ICLR 2027.' });
+  await expect(newsLink).toHaveAttribute('href', '#psyber-agent');
+  await newsLink.click();
+  await expect(page).toHaveURL(/#psyber-agent$/);
+  const paper = page.locator('#collaborative-publications #psyber-agent');
+  const preview = paper.getByRole('button', { name: 'Enlarge PsyBer-Agent overview figure' });
+  await expect(preview.locator('img')).toHaveAttribute('src', '/images/papers/psyber-agent.webp');
+  await preview.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('img')).toHaveAttribute('src', '/images/papers/psyber-agent.webp');
+  await expect.poll(() => dialog.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1482);
+  await dialog.getByRole('button', { name: 'Close figure' }).click();
+  await page.getByRole('button', { name: '中文' }).click();
+  await expect(news.getByRole('link', { name: 'PsyBer-Agent 论文被 ICLR 2027 录用。' })).toHaveAttribute('href', '#psyber-agent');
+});

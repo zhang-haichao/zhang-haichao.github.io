@@ -33,7 +33,12 @@ const isEqualContributor = (authors: readonly string[], author: string) => autho
 const psyberAgent = {
   title: 'PsyBer-Agent: A Psychology-Driven User Agent for Recommender Systems',
   authors: 'Chong Zhang, Qijie Shen, Haichao Zhang, Can Wang, Xiaobo Jin, Jia Wang',
-  preprintUrl: 'https://arxiv.org/abs/2610.13989'
+  preprintUrl: 'https://arxiv.org/abs/2610.13989',
+  figure: '/images/papers/psyber-agent.webp',
+  figureAlt: {
+    en: 'PsyBer-Agent overview: psychology-driven user modelling and pre-deployment evaluation with WebSim',
+    zh: 'PsyBer-Agent 论文首页概览图：心理驱动的用户建模与 WebSim 上线前评估'
+  }
 };
 const publicationByTitle = new Map(publicationData.publications.map((publication) => [publication.title, publication]));
 const frameworkByTitle = new Map(frameworkData.frameworks.map((framework) => [framework.title, framework]));
@@ -538,7 +543,17 @@ const goatCounterEndpoint = rawGoatCounterCode
             </div>
           </div>
 
-          <article class="paper-box publication-paper reveal no-figure" data-publication-title={psyberAgent.title}>
+          <article id="psyber-agent" class="paper-box publication-paper reveal" data-publication-title={psyberAgent.title}>
+            <button
+              class="paper-figure"
+              type="button"
+              data-figure-src={psyberAgent.figure}
+              data-figure-alt-en={psyberAgent.figureAlt.en}
+              data-figure-alt-zh={psyberAgent.figureAlt.zh}
+              aria-label="Enlarge PsyBer-Agent overview figure"
+            >
+              <img src={psyberAgent.figure} alt={psyberAgent.figureAlt.en} width="1482" height="824" loading="lazy" />
+            </button>
             <div class="paper-info">
               <span class="venue-badge">ICLR 2027</span>
               <h3><a href={psyberAgent.preprintUrl} target="_blank" rel="noreferrer">{psyberAgent.title}</a></h3>
